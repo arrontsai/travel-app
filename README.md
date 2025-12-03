@@ -215,7 +215,7 @@ travel-app/
 
 ### OpenWeatherMap API
 - **用途**: 天氣預報
-- **API Key**: `ff86aa4551a7be0994f5113824c2c1d4`
+- **API Key**: 請自行申請 OpenWeatherMap API Key 並設定於環境變數
 - **限制**: 免費版 1,000 calls/day
 - **優化**: 6 小時快取，實際使用 < 20 calls/day
 
