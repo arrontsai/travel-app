@@ -87,6 +87,13 @@ const WeatherCard: React.FC<WeatherCardProps> = ({ trip }) => {
             setLoading(prev => ({ ...prev, [cityName]: true }));
             console.log(`Fetching weather for ${cityName} using Google API`);
 
+            // Verify API key is loaded (for debugging)
+            if (GOOGLE_WEATHER_API_KEY) {
+                console.log('Google Weather API Key is present');
+            } else {
+                console.warn('Google Weather API Key is missing');
+            }
+
             // TODO: Implement Google Weather API fetch here
             // For now, we'll use mock data to prevent errors since we removed OpenWeather
             // const response = await fetch(`YOUR_GOOGLE_API_ENDPOINT?key=${GOOGLE_WEATHER_API_KEY}...`);
@@ -106,30 +113,6 @@ const WeatherCard: React.FC<WeatherCardProps> = ({ trip }) => {
         } finally {
             setLoading(prev => ({ ...prev, [cityName]: false }));
         }
-    };
-
-    const processWeatherData = (data: any): DayForecast[] => {
-        const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-        const forecasts: DayForecast[] = [];
-
-        // Get current day of week
-        const today = new Date().getDay();
-
-        // Group by day and take one forecast per day (noon forecast preferred)
-        for (let i = 0; i < 5; i++) {
-            const dayIndex = (i * 8) % data.list.length; // ~24 hours apart
-            const dayData = data.list[dayIndex] || data.list[0];
-            const dayOfWeek = (today + i) % 7;
-
-            forecasts.push({
-                day: days[dayOfWeek],
-                temp: Math.round(dayData.main.temp),
-                condition: dayData.weather[0].main,
-                precipitation: dayData.pop ? Math.round(dayData.pop * 100) : 10
-            });
-        }
-
-        return forecasts;
     };
 
     const getMockWeather = (): DayForecast[] => [
